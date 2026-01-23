@@ -24,7 +24,8 @@ If you want a hidden block to drop its actual loot regardless of whether a playe
   "condition": {
     "type": "databank:actual_player"
   }
-}```
+}
+```
 
 ## Hidden Types
 In a hidden entry, you also need to define the type of thing the hiding is applied to - this is what actually states what that thing should be hidden as. Databank features the following types built-in:
