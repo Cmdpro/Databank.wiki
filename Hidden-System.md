@@ -8,11 +8,23 @@ Modders can easily add custom reveal conditions if the built-in advancement-base
 All hidden entries are expected to be located at `/data/<your namespace>/databank/hidden/`, and it is recommended to add subfolders per type, such as `blocks` and `items`.
 
 ## Reveal Conditions
-In a hidden entry, you need to define the reveal condition - when this thing should get shown to the player for what it is. Databank features the following conditions built-in:
+In a hidden entry, you need to define a reveal condition - when this thing should get shown to the player for what it is. Databank features the following conditions built-in:
+* `databank:actual_player` - A real player must be trying to break this block (used for loot).
 * `databank:advancement` - Hide until the specified advancement has been made. Fields: `advancement` (advancement identifier).
+* `databank:always_true` - This condition is always true.
 * `databank:and` - Both conditions must be met. Fields: `conditionA` (condition object), `conditionB` (condition object).
 * `databank:or` - Either condition must be met, but not necessarily both. Fields: `conditionA` (condition object), `conditionB` (condition object).
 * `databank:not` - Invert the specified condition - do not hide until it has been met. Fields: `condition` (condition object).
+
+### Making Blocks Drop Their Loot Regardless
+If you want a hidden block to drop its actual loot regardless of whether a player can break it or not—ideal for allowing automation of hidden blocks, especially if the items they drop are still hidden—then you can add a condition to `drop_original_loot_condition`, like so:
+```json
+"drop_original_loot_condition": {
+  "type": "databank:not",
+  "condition": {
+    "type": "databank:actual_player"
+  }
+}```
 
 ## Hidden Types
 In a hidden entry, you also need to define the type of thing the hiding is applied to - this is what actually states what that thing should be hidden as. Databank features the following types built-in:
